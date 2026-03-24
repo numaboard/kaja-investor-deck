@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaja by NUMA — Investment Memorandum 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #7A5C10;
+  --gold-mid: #9A7320;
+  --gold-light: #B8942E;
+  --gold-accent: #D4AA4A;
+  --gold-pale: #F4EDD8;
+  --gold-ultra: #FAF6EC;
+  --dark: #18160F;
+  --mid: #4A4238;
+  --muted: #7A7268;
+  --faint: #A8A098;
+  --rule: rgba(120,92,16,0.12);
+  --rule-strong: rgba(120,92,16,0.22);
+  --bg: #FFFFFF;
+  --bg-warm: #FDFCF9;
+  --bg-section: #FAF8F3;
+  --worst: #9B2618;
+  --worst-bg: #FDF2F0;
+  --worst-border: rgba(155,38,24,0.18);
+  --base: #7A5C10;
+  --base-bg: #FAF6EC;
+  --base-border: rgba(122,92,16,0.22);
+  --best: #1A6B3A;
+  --best-bg: #EEF7F2;
+  --best-border: rgba(26,107,58,0.18);
+}
+
+html { scroll-behavior: smooth; font-size: 14px; }
+body { background: var(--bg); color: var(--dark); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+.page { max-width: 920px; margin: 0 auto; padding: 0 40px 100px; }
+.top-rule { height: 2px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-accent) 50%, var(--gold) 100%); }
+
+/* ── MASTHEAD ── */
+.masthead { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 48px 0 32px; border-bottom: 1px solid var(--rule-strong); gap: 24px; }
+.brand-kaja { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; color: var(--dark); letter-spacing: 0.01em; line-height: 0.95; }
+.brand-kaja em { font-style: italic; font-weight: 400; color: var(--gold-mid); }
+.brand-sub { font-size: 9.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--faint); margin-top: 10px; font-weight: 400; }
+.masthead-meta { text-align: right; }
+.meta-label { font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 3px; font-weight: 400; }
+.meta-value { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--gold); display: block; line-height: 1.1; }
+
+/* ── SECTION SYSTEM ── */
+.section { padding: 44px 0 0; }
+.section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.section-num { font-family: 'Cormorant Garamond', serif; font-size: 11px; font-weight: 400; color: var(--gold-accent); letter-spacing: 0.1em; flex-shrink: 0; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--dark); letter-spacing: 0.02em; flex-shrink: 0; }
+.section-rule { flex: 1; height: 1px; background: var(--rule); }
+
+/* ── HOOK BANNER ── */
+.hook-banner {
+  background: var(--dark);
+  border-radius: 12px;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.hook-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: #F4EDD8;
+  line-height: 1.35;
+}
+.hook-headline em { color: var(--gold-accent); font-style: italic; }
+.hook-sub { font-size: 12px; color: #8A8070; margin-top: 8px; font-weight: 300; line-height: 1.5; }
+.hook-metrics { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+.hook-metric { text-align: right; }
+.hook-metric-value { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--gold-accent); line-height: 1; }
+.hook-metric-label { font-size: 8.5px; letter-spacing: 0.18em; text-transform: uppercase; color: #6A6050; margin-top: 2px; }
+
+/* ── CONCEPT GRID ── */
+.concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+.concept-cell { background: var(--bg-warm); padding: 20px 22px; }
+.concept-cell.accent { background: var(--gold-ultra); }
+.concept-cell-label { font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint); margin-bottom: 7px; font-weight: 400; }
+.concept-cell-title { font-family: 'Cormorant Garamond', serif; font-size: 15.5px; font-weight: 500; color: var(--dark); margin-bottom: 5px; line-height: 1.3; }
+.concept-cell-body { font-size: 12px; color: var(--mid); line-height: 1.6; font-weight: 300; }
+
+/* ── STAT STRIP ── */
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule-strong); border-radius: 10px; overflow: hidden; }
+.stat-cell { padding: 16px 18px; border-right: 1px solid var(--rule); background: var(--bg-warm); }
+.stat-cell:last-child { border-right: none; }
+.stat-cell-label { font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); margin-bottom: 5px; font-weight: 400; }
+.stat-cell-value { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--dark); line-height: 1; }
+.stat-cell-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; font-weight: 300; }
+
+/* ── TRACK RECORD ── */
+.track-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+.track-card { border: 1px solid var(--rule-strong); border-radius: 10px; padding: 18px; background: var(--bg-warm); }
+.track-card-brand { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 2px; }
+.track-card-location { font-size: 9.5px; color: var(--faint); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; font-weight: 400; }
+.track-metric { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 12px; }
+.track-metric:last-child { border-bottom: none; }
+.track-metric-label { color: var(--muted); font-weight: 300; }
+.track-metric-value { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 500; color: var(--dark); }
+.track-metric-value.green { color: var(--best); }
+
+.numa-edge-strip {
+  background: var(--gold-ultra);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-bottom: 0;
+}
+.numa-edge-item { padding: 0 12px; border-right: 1px solid var(--rule); }
+.numa-edge-item:first-child { padding-left: 0; }
+.numa-edge-item:last-child { border-right: none; }
+.numa-edge-label { font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; font-weight: 500; }
+.numa-edge-body { font-size: 11.5px; color: var(--mid); font-weight: 300; line-height: 1.4; }
+
+/* ── CAPITAL TABLE ── */
+.cap-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.cap-table th { padding: 7px 10px; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); font-weight: 400; border-bottom: 1px solid var(--rule-strong); text-align: right; }
+.cap-table th:first-child { text-align: left; }
+.cap-table td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 14px; }
+.cap-table td:first-child { text-align: left; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 300; color: var(--mid); }
+.cap-table .cat-row td { background: var(--gold-ultra); font-family: 'DM Sans', sans-serif; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 500; padding: 6px 10px; }
+.cap-table .total-row td { border-top: 1.5px solid var(--rule-strong); font-weight: 600; font-size: 16px; border-bottom: none; }
+.cap-table .total-row td:first-child { font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 500; color: var(--dark); }
+.cap-note { font-size: 11px; color: var(--faint); margin-top: 10px; font-weight: 300; font-style: italic; }
+
+/* ── EQUITY SECTION ── */
+.equity-section { background: var(--bg-section); border: 1px solid var(--rule-strong); border-radius: 12px; padding: 26px; }
+.equity-top { display: grid; grid-template-columns: 1fr auto; align-items: start; margin-bottom: 18px; gap: 20px; }
+.eq-amount-label { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+.eq-amount { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: var(--gold); line-height: 1; }
+.eq-amount .eq-cur { font-size: 22px; font-weight: 400; color: var(--gold-accent); }
+.eq-stake-badge { background: white; border: 1px solid var(--rule-strong); border-radius: 40px; padding: 8px 20px; font-size: 13px; color: var(--mid); white-space: nowrap; align-self: center; }
+.eq-stake-badge strong { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold); }
+input[type=range] { -webkit-appearance: none; width: 100%; height: 3px; background: #DDDACC; border-radius: 2px; outline: none; cursor: pointer; margin-bottom: 8px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); border: 3px solid white; box-shadow: 0 0 0 1.5px var(--gold-accent); cursor: pointer; transition: transform 0.15s; }
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.slider-marks { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--faint); margin-bottom: 18px; }
+.eq-return-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.eq-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }
+.eq-card-label { font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 5px; }
+.eq-card-value { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 500; color: var(--dark); }
+.eq-card-sub { font-size: 10px; color: var(--faint); margin-top: 2px; }
+
+/* ── SCENARIO ── */
+.scenario-selector { display: flex; gap: 6px; margin-bottom: 14px; }
+.sc-tab { flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--rule-strong); background: var(--bg-warm); font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: all 0.2s; font-weight: 400; text-align: center; }
+.sc-tab:hover { border-color: var(--gold-accent); color: var(--gold); }
+.sc-tab.s-worst { background: var(--worst-bg); border-color: var(--worst); color: var(--worst); font-weight: 500; }
+.sc-tab.s-base { background: var(--base-bg); border-color: var(--base); color: var(--base); font-weight: 500; }
+.sc-tab.s-best { background: var(--best-bg); border-color: var(--best); color: var(--best); font-weight: 500; }
+
+.scenario-panel { border-radius: 12px; border: 1px solid var(--rule-strong); background: var(--bg-warm); padding: 24px; transition: all 0.3s; }
+.scenario-panel.s-worst { background: var(--worst-bg); border-color: var(--worst-border); }
+.scenario-panel.s-base { background: var(--base-bg); border-color: var(--base-border); }
+.scenario-panel.s-best { background: var(--best-bg); border-color: var(--best-border); }
+
+.sc-header { display: grid; grid-template-columns: 1fr auto; align-items: start; margin-bottom: 18px; gap: 16px; }
+.sc-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1; }
+.sc-name.s-worst { color: var(--worst); }
+.sc-name.s-base { color: var(--base); }
+.sc-name.s-best { color: var(--best); }
+.sc-assumptions { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-weight: 300; line-height: 1.5; }
+.sc-framing { font-size: 10.5px; color: var(--faint); font-style: italic; margin-top: 4px; }
+.sc-revenue-block { text-align: right; }
+.sc-revenue-label { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
+.sc-revenue-value { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; color: var(--dark); line-height: 1; }
+.sc-revenue-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 300; }
+
+.investor-bar { background: white; border: 1px solid var(--rule-strong); border-radius: 8px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 16px; flex-wrap: wrap; }
+.inv-bar-label { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.inv-bar-value { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--gold); line-height: 1; }
+.inv-bar-right { text-align: right; }
+.inv-bar-right-label { font-size: 10px; color: var(--faint); margin-bottom: 2px; }
+.inv-bar-right-value { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--dark); }
+
+.pl-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12.5px; }
+.pl-table td { padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.pl-table tr:last-child td { border-bottom: none; }
+.pl-table .pl-label { color: var(--mid); font-weight: 300; width: 55%; }
+.pl-table .pl-note { font-size: 10px; color: var(--faint); font-style: italic; }
+.pl-table .pl-idr { color: var(--faint); font-size: 10.5px; text-align: right; padding-right: 14px; }
+.pl-table .pl-eur { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500; text-align: right; color: var(--dark); }
+.pl-table .pl-eur.neg { color: var(--worst); }
+.pl-table .pl-eur.pos { color: var(--best); }
+.pl-table .pl-eur.gold { color: var(--gold); }
+.pl-total td { border-top: 1.5px solid var(--rule-strong) !important; border-bottom: none !important; }
+.pl-total .pl-label { font-weight: 500; color: var(--dark); font-size: 13px; }
+.pl-total .pl-eur { font-size: 20px; font-weight: 600; }
+
+.wf-section { margin-bottom: 14px; }
+.wf-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.wf-name { font-size: 11px; color: var(--muted); width: 120px; flex-shrink: 0; font-weight: 300; }
+.wf-track { flex: 1; height: 6px; background: #EDEAE2; border-radius: 3px; overflow: hidden; }
+.wf-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+.wf-val { font-size: 11px; color: var(--dark); min-width: 80px; text-align: right; font-weight: 400; flex-shrink: 0; }
+
+.roi-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.roi-label { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+.roi-value { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; }
+.roi-value.s-worst { color: var(--worst); }
+.roi-value.s-base { color: var(--gold); }
+.roi-value.s-best { color: var(--best); }
+.timeline-track { height: 8px; background: #EDEAE2; border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+.timeline-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.timeline-marks { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--faint); }
+
+/* ── SENSITIVITY ── */
+.sensitivity-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 16px; }
+.sensitivity-table th { padding: 8px 10px; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); font-weight: 400; border-bottom: 1px solid var(--rule-strong); text-align: right; }
+.sensitivity-table th:first-child { text-align: left; }
+.sensitivity-table td { padding: 9px 10px; border-bottom: 1px solid var(--rule); text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 14px; }
+.sensitivity-table td:first-child { text-align: left; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 300; color: var(--mid); }
+.sensitivity-table tr.hl td { background: var(--gold-ultra); }
+.sensitivity-table tr.hl td:first-child { color: var(--gold); font-weight: 500; }
+.sensitivity-table .green { color: var(--best); }
+.sensitivity-table .amber { color: var(--gold-mid); }
+.sensitivity-table .red { color: var(--worst); }
+
+.risk-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.risk-card { border: 1px solid var(--rule); border-radius: 8px; padding: 16px; background: var(--bg-warm); }
+.risk-title { font-size: 11.5px; font-weight: 500; color: var(--dark); margin-bottom: 5px; }
+.risk-body { font-size: 11.5px; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+/* ── KPI ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 0; }
+.kpi-card { background: var(--bg-warm); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 12px; position: relative; overflow: hidden; }
+.kpi-bar { position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.kpi-label { font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 5px; margin-top: 6px; }
+.kpi-value { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--dark); line-height: 1.1; }
+.kpi-bench { font-size: 10px; color: var(--muted); margin-top: 3px; font-weight: 300; line-height: 1.4; }
+.kpi-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin-right: 4px; vertical-align: middle; flex-shrink: 0; }
+
+/* ── WHY NOW ── */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.why-card { border: 1px solid var(--rule); border-radius: 10px; padding: 20px; background: var(--bg-warm); }
+.why-card-num { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; color: var(--gold-accent); line-height: 1; margin-bottom: 8px; }
+.why-card-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500; color: var(--dark); margin-bottom: 5px; line-height: 1.3; }
+.why-card-body { font-size: 12px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+/* ── SCARCITY CTA ── */
+.scarcity-banner {
+  background: var(--dark);
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 14px;
+}
+.scarcity-headline { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: #F4EDD8; line-height: 1.4; margin-bottom: 10px; }
+.scarcity-items { display: flex; gap: 28px; flex-wrap: wrap; }
+.scarcity-item { display: flex; align-items: flex-start; gap: 8px; }
+.scarcity-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-accent); flex-shrink: 0; margin-top: 6px; }
+.scarcity-text { font-size: 12px; color: #8A8070; font-weight: 300; line-height: 1.5; }
+.scarcity-text strong { color: #C4A040; font-weight: 500; }
+
+.cta-block { background: var(--gold-ultra); border: 1px solid var(--rule-strong); border-radius: 10px; padding: 22px 26px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; }
+.cta-text { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--gold); line-height: 1.5; }
+.cta-metrics { display: flex; gap: 24px; }
+.cta-metric { text-align: center; }
+.cta-metric-value { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--dark); line-height: 1; }
+.cta-metric-label { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-top: 3px; }
+
+.doc-footer { display: flex; justify-content: space-between; padding: 20px 0 0; margin-top: 48px; border-top: 1px solid var(--rule); font-size: 9.5px; color: var(--faint); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── CREDIBILITY NOTE ── */
+.credibility-note { background: var(--bg-section); border-radius: 8px; padding: 13px 18px; font-size: 12px; color: var(--mid); border-left: 2px solid var(--gold-accent); line-height: 1.6; font-weight: 300; margin-top: 12px; }
+
+@media (max-width: 680px) {
+  .page { padding: 0 20px 60px; }
+  .hook-banner, .concept-grid, .track-grid, .kpi-grid, .why-grid, .risk-grid, .numa-edge-strip { grid-template-columns: 1fr; }
+  .stat-strip, .eq-return-grid { grid-template-columns: 1fr 1fr; }
+  .cta-block { grid-template-columns: 1fr; }
+  .brand-kaja { font-size: 38px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-rule"></div>
+<div class="page">
+
+<!-- ══ MASTHEAD ══ -->
+<div class="masthead">
+  <div>
+    <div class="brand-kaja">Kaja <em>by NUMA</em></div>
+    <div class="brand-sub">Investment Memorandum &nbsp;·&nbsp; Ubud, Bali, Indonesia &nbsp;·&nbsp; 2025</div>
+  </div>
+  <div class="masthead-meta">
+    <span class="meta-label">Total Capital Raised</span>
+    <span class="meta-value">€869,710</span>
+    <span class="meta-label" style="margin-top:10px;">Minimum Entry (50%)</span>
+    <span class="meta-value" style="font-size:17px;">€434,855</span>
+    <span class="meta-label" style="margin-top:8px; color:#C09030;">Equity Allocation</span>
+    <span class="meta-value" style="font-size:15px; color:#9B2618;">Limited · Pre-Launch Only</span>
+  </div>
+</div>
+
+
+<!-- ══ 01 · CONCEPT & MARKET ══ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <span class="section-title">The Opportunity</span>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- HOOK BANNER -->
+  <div class="hook-banner">
+    <div>
+      <div class="hook-headline">A high-margin dining asset in Bali's<br><em>most resilient tourism market</em> — already built, permitted, and ready to open.</div>
+      <div class="hook-sub">Full infrastructure deployed. Operator proven. Entry at pre-launch valuation. Payback under 10 months at base case. This is not a project — it's a business ready to operate.</div>
+    </div>
+    <div class="hook-metrics">
+      <div class="hook-metric">
+        <div class="hook-metric-value">40%</div>
+        <div class="hook-metric-label">Net margin · base</div>
+      </div>
+      <div class="hook-metric">
+        <div class="hook-metric-value">~8mo</div>
+        <div class="hook-metric-label">Payback · base</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-cell accent">
+      <div class="concept-cell-label">What is Kaja</div>
+      <div class="concept-cell-title">Premium Casual Dining · 120 seats</div>
+      <div class="concept-cell-body">Dinner-focused concept in central Ubud. Curated menu, cocktail bar, ambient design. Target ticket €18–25. Operates within the NUMA hospitality ecosystem — benefiting from existing infrastructure and a warm guest base from day one.</div>
+    </div>
+    <div class="concept-cell">
+      <div class="concept-cell-label">Why Ubud</div>
+      <div class="concept-cell-title">Bali's Most Resilient F&B Market</div>
+      <div class="concept-cell-body">3M+ annual visitors. ~12,000 resident expats. Year-round demand driven by cultural and wellness tourism — lower seasonality than beach resorts. International clientele normalises EUR-equivalent ticket pricing without friction.</div>
+    </div>
+    <div class="concept-cell">
+      <div class="concept-cell-label">Target Audience</div>
+      <div class="concept-cell-title">International Guests &amp; Long-Stay Expats</div>
+      <div class="concept-cell-body">Wellness tourists, digital nomads, high-net-worth leisure travellers. Median age 28–45. Accustomed to €20–30 casual dining in European cities. Kaja offers comparable quality at a perceived discount — driving natural, recurring demand.</div>
+    </div>
+    <div class="concept-cell accent">
+      <div class="concept-cell-label">Business Logic</div>
+      <div class="concept-cell-title">Fixed Base · Variable Upside</div>
+      <div class="concept-cell-body">Fixed cost base of ~€35K/month is conservative and fully funded. Revenue leverage comes purely from occupancy and ticket size. Breakeven at 52% fill and €18 ticket. At base case, net margin reaches 40% — well above sector benchmarks.</div>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-cell">
+      <div class="stat-cell-label">Seats</div>
+      <div class="stat-cell-value">120</div>
+      <div class="stat-cell-sub">Dinner-focused layout</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell-label">Ubud annual visitors</div>
+      <div class="stat-cell-value">3M+</div>
+      <div class="stat-cell-sub">Predominantly international</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell-label">Target ticket range</div>
+      <div class="stat-cell-value">€18–25</div>
+      <div class="stat-cell-sub">Optimised per scenario</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell-label">Breakeven occupancy</div>
+      <div class="stat-cell-value">52%</div>
+      <div class="stat-cell-sub">At minimum €18 ticket</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ 02 · NUMA TRACK RECORD ══ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <span class="section-title">NUMA — Operator Track Record</span>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="track-grid">
+    <div class="track-card">
+      <div class="track-card-brand">Numa Bali</div>
+      <div class="track-card-location">Sideman, Bali · Boutique Resort</div>
+      <div class="track-metric"><span class="track-metric-label">Category</span><span class="track-metric-value">Resort F&amp;B</span></div>
+      <div class="track-metric"><span class="track-metric-label">Avg. Occupancy</span><span class="track-metric-value green">75–85%</span></div>
+      <div class="track-metric"><span class="track-metric-label">Client base</span><span class="track-metric-value">International</span></div>
+      <div class="track-metric"><span class="track-metric-label">Status</span><span class="track-metric-value green">Operational</span></div>
+    </div>
+    <div class="track-card">
+      <div class="track-card-brand">Sana by NUMA</div>
+      <div class="track-card-location">Bali · Café &amp; Bistrot</div>
+      <div class="track-metric"><span class="track-metric-label">Category</span><span class="track-metric-value">F&amp;B Concept</span></div>
+      <div class="track-metric"><span class="track-metric-label">Avg. Daily Covers</span><span class="track-metric-value green">80–120</span></div>
+      <div class="track-metric"><span class="track-metric-label">Client base</span><span class="track-metric-value">Expats &amp; Tourists</span></div>
+      <div class="track-metric"><span class="track-metric-label">Status</span><span class="track-metric-value green">Operational</span></div>
+    </div>
+    <div class="track-card" style="border-color:var(--rule-strong); background:var(--gold-ultra);">
+      <div class="track-card-brand" style="color:var(--gold);">Kaja by NUMA</div>
+      <div class="track-card-location">Ubud, Bali · Premium Casual</div>
+      <div class="track-metric"><span class="track-metric-label">Category</span><span class="track-metric-value">Dinner Restaurant</span></div>
+      <div class="track-metric"><span class="track-metric-label">Target covers</span><span class="track-metric-value" style="color:var(--gold);">162 / evening</span></div>
+      <div class="track-metric"><span class="track-metric-label">Client base</span><span class="track-metric-value">International</span></div>
+      <div class="track-metric"><span class="track-metric-label">Status</span><span class="track-metric-value" style="color:var(--gold);">Opening Q3 2025</span></div>
+    </div>
+  </div>
+
+  <div class="numa-edge-strip">
+    <div class="numa-edge-item">
+      <div class="numa-edge-label">Guest Network</div>
+      <div class="numa-edge-body">Existing NUMA guests are pre-qualified Kaja customers. Zero cold-start. Lower CAC vs standalone venues.</div>
+    </div>
+    <div class="numa-edge-item">
+      <div class="numa-edge-label">Supplier Access</div>
+      <div class="numa-edge-body">Established F&amp;B supply chain in Bali. Better pricing, faster ramp-up, lower procurement risk.</div>
+    </div>
+    <div class="numa-edge-item">
+      <div class="numa-edge-label">Operational Infrastructure</div>
+      <div class="numa-edge-body">Staff, permits, and local relationships already active. No first-operator learning curve.</div>
+    </div>
+    <div class="numa-edge-item">
+      <div class="numa-edge-label">Brand Positioning</div>
+      <div class="numa-edge-body">NUMA is a recognised name in Bali hospitality. Kaja launches with brand credibility embedded.</div>
+    </div>
+  </div>
+
+  <div class="credibility-note">
+    Kaja is the third asset in the NUMA ecosystem — not a startup, but an extension of a proven operating platform. Execution risk is materially reduced vs a standalone F&B investment.
+  </div>
+</div>
+
+
+<!-- ══ 03 · CAPITAL DEPLOYED ══ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <span class="section-title">Capital Deployed</span>
+    <div class="section-rule"></div>
+  </div>
+
+  <table class="cap-table">
+    <thead>
+      <tr><th>Item</th><th>IDR</th><th>EUR</th><th>% of Total</th></tr>
+    </thead>
+    <tbody>
+      <tr class="cat-row"><td colspan="4">Real Estate &amp; Legal</td></tr>
+      <tr><td>Lease contract (full duration)</td><td>6.600 B</td><td>€388,235</td><td>42.0%</td></tr>
+      <tr><td>Renovation &amp; fit-out</td><td>2.600 B</td><td>€152,941</td><td>16.5%</td></tr>
+      <tr><td>Community contribution (Banjar)</td><td>175 M</td><td>€10,294</td><td>1.1%</td></tr>
+
+      <tr class="cat-row"><td colspan="4">Licensing &amp; Compliance</td></tr>
+      <tr><td>Alcohol permit</td><td>40 M</td><td>€2,353</td><td>0.3%</td></tr>
+      <tr><td>SLF building permit</td><td>117 M</td><td>€6,882</td><td>0.7%</td></tr>
+      <tr><td>KITAS (foreign work permit)</td><td>40 M</td><td>€2,353</td><td>0.3%</td></tr>
+
+      <tr class="cat-row"><td colspan="4">Kitchen &amp; Equipment</td></tr>
+      <tr><td>Kitchen setup (full commercial)</td><td>~1.010 B</td><td>€59,294</td><td>6.4%</td></tr>
+      <tr><td>Tableware &amp; crockery</td><td>170 M</td><td>€10,000</td><td>1.1%</td></tr>
+      <tr><td>Cutlery &amp; silverware</td><td>18 M</td><td>€1,059</td><td>0.1%</td></tr>
+      <tr><td>Initial alcohol inventory (opening stock)</td><td>~255 M</td><td>€15,000</td><td>1.6%</td></tr>
+
+      <tr class="cat-row"><td colspan="4">Furniture, HR &amp; Pre-Opening</td></tr>
+      <tr><td>Tables</td><td>121 M</td><td>€7,118</td><td>0.8%</td></tr>
+      <tr><td>Seating</td><td>90 M</td><td>€5,294</td><td>0.6%</td></tr>
+      <tr><td>Staff uniforms</td><td>~34 M</td><td>€2,000</td><td>0.2%</td></tr>
+      <tr><td>Head chef consultant (pre-opening)</td><td>205 M</td><td>€12,059</td><td>1.4%</td></tr>
+      <tr><td>Full team pre-opening wages (~1.5 months)</td><td>~204 M</td><td>€12,000</td><td>1.4%</td></tr>
+
+      <tr class="cat-row"><td colspan="4">Launch &amp; Development</td></tr>
+      <tr><td>Food testing &amp; menu development</td><td>~340 M</td><td>€20,000</td><td>2.2%</td></tr>
+      <tr><td>Marketing — pre-opening &amp; launch (2 months)</td><td>~340 M</td><td>€20,000</td><td>2.2%</td></tr>
+
+      <tr class="cat-row"><td colspan="4">Working Capital &amp; Reserve</td></tr>
+      <tr><td>Operational reserve (90-day buffer)</td><td>~2.428 B</td><td>€142,828</td><td>16.4%</td></tr>
+
+      <tr class="total-row"><td>Total Capital Raised</td><td>~14.8 B IDR</td><td>€869,710</td><td>100%</td></tr>
+    </tbody>
+  </table>
+  <p class="cap-note">Exchange rate: 1 EUR = 17,000 IDR. All figures as at Q2 2025. Reserve covers pre-opening inventory, ops buffer, and contingencies.</p>
+</div>
+
+
+<!-- ══ 04 · YOUR INVESTMENT ══ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <span class="section-title">Your Investment &amp; Equity</span>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="equity-section">
+    <div class="equity-top">
+      <div>
+        <div class="eq-amount-label">You invest</div>
+        <div class="eq-amount"><span class="eq-cur">€</span><span id="eq-display">462,105</span></div>
+      </div>
+      <div class="eq-stake-badge">You own <strong id="eq-pct-badge">50%</strong> of Kaja</div>
+    </div>
+    <input type="range" id="eq-slider" min="434855" max="869710" step="1000" value="434855">
+    <div class="slider-marks">
+      <span>€434,855 · 50% equity</span>
+      <span>€869,710 · 100% equity</span>
+    </div>
+      <span>€462,105 · 50% equity</span>
+      <span>€924,210 · 100% equity</span>
+    </div>
+    <div class="eq-return-grid">
+      <div class="eq-card">
+        <div class="eq-card-label">Your equity stake</div>
+        <div class="eq-card-value" id="eq-equity-pct">50.0%</div>
+        <div class="eq-card-sub">of net profit distributed</div>
+      </div>
+      <div class="eq-card">
+        <div class="eq-card-label">Monthly return</div>
+        <div class="eq-card-value" id="eq-monthly">€—</div>
+        <div class="eq-card-sub">base scenario</div>
+      </div>
+      <div class="eq-card">
+        <div class="eq-card-label">Annual return</div>
+        <div class="eq-card-value" id="eq-annual">€—</div>
+        <div class="eq-card-sub">base scenario</div>
+      </div>
+      <div class="eq-card">
+        <div class="eq-card-label">Payback period</div>
+        <div class="eq-card-value" id="eq-payback">—</div>
+        <div class="eq-card-sub">base scenario</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ 05 · FINANCIAL SCENARIOS ══ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <span class="section-title">Financial Scenarios</span>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="scenario-selector">
+    <button class="sc-tab" onclick="setScenario('worst')" id="tab-worst">▽ &nbsp;Conservative</button>
+    <button class="sc-tab s-base" onclick="setScenario('base')" id="tab-base">◆ &nbsp;Base Case</button>
+    <button class="sc-tab" onclick="setScenario('best')" id="tab-best">△ &nbsp;Optimistic</button>
+  </div>
+
+  <div class="scenario-panel s-base" id="sc-panel">
+    <div class="sc-header">
+      <div>
+        <div class="sc-name s-base" id="sc-name">Base Case</div>
+        <div class="sc-assumptions" id="sc-assumptions">Avg ticket €22 · 90% occupancy · 162 covers/evening · Dinner service only</div>
+        <div class="sc-framing" id="sc-framing">Reflects stabilised performance at comfortable occupancy. Conservative ticket assumption vs Ubud market pricing.</div>
+      </div>
+      <div class="sc-revenue-block">
+        <div class="sc-revenue-label">Monthly Revenue</div>
+        <div class="sc-revenue-value" id="sc-revenue">€126,000</div>
+        <div class="sc-revenue-sub" id="sc-rev-sub">€1,512,000 / anno</div>
+      </div>
+    </div>
+
+    <div class="investor-bar">
+      <div>
+        <div class="inv-bar-label">Your monthly return (at current equity)</div>
+        <div class="inv-bar-value" id="sc-inv-monthly">€—</div>
+      </div>
+      <div class="inv-bar-right">
+        <div class="inv-bar-right-label">Annual return on your investment</div>
+        <div class="inv-bar-right-value" id="sc-inv-annual">€—</div>
+      </div>
+    </div>
+
+    <table class="pl-table">
+      <tr>
+        <td class="pl-label">Revenue</td>
+        <td class="pl-idr" id="pl-rev-note"></td>
+        <td class="pl-eur gold" id="pl-revenue">€126,000</td>
+      </tr>
+      <tr>
+        <td class="pl-label">Variable costs <span class="pl-note" id="pl-var-note">(food, beverage, utilities)</span></td>
+        <td class="pl-idr" id="pl-var-pct">32%</td>
+        <td class="pl-eur neg" id="pl-variable">−€40,320</td>
+      </tr>
+      <tr>
+        <td class="pl-label">Staff (total monthly)</td>
+        <td class="pl-idr"></td>
+        <td class="pl-eur neg">−€16,000</td>
+      </tr>
+      <tr>
+        <td class="pl-label">Rent allocation &amp; permits</td>
+        <td class="pl-idr"></td>
+        <td class="pl-eur neg">−€9,100</td>
+      </tr>
+      <tr>
+        <td class="pl-label">Other operational costs</td>
+        <td class="pl-idr"></td>
+        <td class="pl-eur neg">−€10,000</td>
+      </tr>
+      <tr class="pl-total">
+        <td class="pl-label">Net profit</td>
+        <td class="pl-idr" id="pl-margin-pct">Margin: 40.1%</td>
+        <td class="pl-eur pos" id="pl-net">€50,580</td>
+      </tr>
+    </table>
+
+    <div class="wf-section">
+      <div class="wf-row"><div class="wf-name">Revenue</div><div class="wf-track"><div class="wf-fill" id="wf-rev" style="width:100%;background:#C4A84B;"></div></div><div class="wf-val" id="wfa-rev">€126,000</div></div>
+      <div class="wf-row"><div class="wf-name">Variable costs</div><div class="wf-track"><div class="wf-fill" id="wf-var" style="background:#9B2618;"></div></div><div class="wf-val" id="wfa-var">−€40,320</div></div>
+      <div class="wf-row"><div class="wf-name">Staff</div><div class="wf-track"><div class="wf-fill" id="wf-staff" style="background:#C4724A;"></div></div><div class="wf-val">−€16,000</div></div>
+      <div class="wf-row"><div class="wf-name">Rent + ops</div><div class="wf-track"><div class="wf-fill" id="wf-ops" style="background:#B0A070;"></div></div><div class="wf-val">−€19,100</div></div>
+      <div class="wf-row" style="padding-top:6px;border-top:1px solid rgba(0,0,0,0.06);margin-top:4px;">
+        <div class="wf-name" style="font-weight:500;color:var(--dark);">Net profit</div>
+        <div class="wf-track"><div class="wf-fill" id="wf-net" style="background:#1A6B3A;"></div></div>
+        <div class="wf-val" id="wfa-net" style="font-weight:500;">€50,580</div>
+      </div>
+    </div>
+
+    <div class="roi-row">
+      <div class="roi-label">Payback period on your investment</div>
+      <div class="roi-value s-base" id="sc-roi">—</div>
+    </div>
+    <div class="timeline-track">
+      <div class="timeline-fill" id="sc-timeline" style="width:2%;background:var(--gold);"></div>
+    </div>
+    <div class="timeline-marks"><span>Month 1</span><span id="sc-roi-mark">Payback</span><span>Month 36</span></div>
+  </div>
+</div>
+
+
+<!-- ══ 06 · SENSITIVITY & RISK ══ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">06</span>
+    <span class="section-title">Sensitivity &amp; Risk Analysis</span>
+    <div class="section-rule"></div>
+  </div>
+
+  <table class="sensitivity-table" style="margin-bottom:16px;">
+    <thead>
+      <tr>
+        <th>Scenario</th>
+        <th>Avg Ticket</th>
+        <th>Monthly Revenue</th>
+        <th>Net Profit</th>
+        <th>Net Margin</th>
+        <th>Payback (50% eq.)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Stress test · 60% fill</td>
+        <td>€18</td>
+        <td>€52,380</td>
+        <td class="amber">€2,041</td>
+        <td class="amber">3.9%</td>
+        <td class="amber">&gt;100 mesi</td>
+      </tr>
+      <tr>
+        <td>Conservative · 70% fill</td>
+        <td>€18</td>
+        <td>€91,000</td>
+        <td class="amber">€10,670</td>
+        <td class="amber">11.7%</td>
+        <td class="amber">~43 mesi</td>
+      </tr>
+      <tr class="hl">
+        <td>Base Case · 90% fill &nbsp;<em style="font-size:10px;color:var(--gold);">(stabilised)</em></td>
+        <td>€22</td>
+        <td>€126,000</td>
+        <td class="green">€50,580</td>
+        <td class="green">40.1%</td>
+        <td class="green">~9 mesi</td>
+      </tr>
+      <tr>
+        <td>Optimistic · 100% + lunch</td>
+        <td>€25</td>
+        <td>€175,000</td>
+        <td class="green">€72,500</td>
+        <td class="green">41.4%</td>
+        <td class="green">~6 mesi</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-title">Seasonality</div>
+      <div class="risk-body">Ubud is structurally less seasonal than beach resorts. Conservative scenario accounts for 2 softer months/year. Even at 60% fill, the business covers fixed costs and does not require additional capital injection.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">Operational Risk</div>
+      <div class="risk-body">Mitigated by NUMA's existing Bali operations. Head chef in place pre-opening. Full team pre-opening wages funded. 90-day operational reserve included in capital structure. No dependency on immediate day-one performance.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-title">Market Risk</div>
+      <div class="risk-body">International tourism to Bali reached 5.3M arrivals in 2024, exceeding pre-COVID levels. Ubud benefits from structural growth in wellness and cultural tourism. Revenue per cover projections are below prevailing Ubud restaurant pricing.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ 07 · KPIs ══ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">07</span>
+    <span class="section-title">Key Performance Indicators</span>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-bar" id="kpi-b1" style="background:#1A6B3A;"></div>
+      <div class="kpi-label">Avg ticket (scontrino)</div>
+      <div class="kpi-value" id="kpi-v1">€22</div>
+      <div class="kpi-bench"><span class="kpi-dot" id="kpi-d1" style="background:#1A6B3A;"></span>Threshold €18. At €22, each additional euro of ticket increases monthly revenue by ~€4.9K — margin-accretive with no fixed cost increase.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-bar" id="kpi-b2" style="background:#1A6B3A;"></div>
+      <div class="kpi-label">Variable cost ratio</div>
+      <div class="kpi-value" id="kpi-v2">32%</div>
+      <div class="kpi-bench"><span class="kpi-dot" id="kpi-d2" style="background:#1A6B3A;"></span>Max 40%. Industry average 34–38%. A 32% ratio reflects NUMA's existing supplier leverage — structurally lower than standalone operators.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-bar" id="kpi-b3" style="background:#1A6B3A;"></div>
+      <div class="kpi-label">Monthly staff cost</div>
+      <div class="kpi-value" id="kpi-v3">€16,000</div>
+      <div class="kpi-bench"><span class="kpi-dot" id="kpi-d3" style="background:#1A6B3A;"></span>Hard cap €16K. Includes 10 FTE. Competitive Bali wage structure — equivalent team in Europe would cost 3–4× more.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-bar" id="kpi-b4" style="background:#1A6B3A;"></div>
+      <div class="kpi-label">Monthly covers</div>
+      <div class="kpi-value" id="kpi-v4">~4,374</div>
+      <div class="kpi-bench"><span class="kpi-dot" id="kpi-d4" style="background:#1A6B3A;"></span>Target 162/evening. 120 seats × 1.5 turns × 90%. Achievable with active front-of-house management and no walk-in dependency.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-bar" style="background:var(--gold-accent);"></div>
+      <div class="kpi-label">Breakeven occupancy</div>
+      <div class="kpi-value">52%</div>
+      <div class="kpi-bench"><span class="kpi-dot" style="background:var(--gold-accent);"></span>At minimum €18 ticket. 62 covers/evening. Resilience buffer of ~38pp vs base case occupancy — significant downside protection.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-bar" style="background:var(--gold-accent);"></div>
+      <div class="kpi-label">Revenue per seat / month</div>
+      <div class="kpi-value" id="kpi-v6">€1,050</div>
+      <div class="kpi-bench"><span class="kpi-dot" style="background:var(--gold-accent);"></span>Base case. Top Ubud venues reach €1,200–€1,500. This projection is deliberately conservative — consistent with a stabilised, not peak, performance assumption.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-bar" style="background:var(--gold-accent);"></div>
+      <div class="kpi-label">Table turns / evening</div>
+      <div class="kpi-value">1.5×</div>
+      <div class="kpi-bench"><span class="kpi-dot" style="background:var(--gold-accent);"></span>Industry norm 1.2–1.8×. Kaja targets 1.5× — mid-range, achievable without pressuring guests. Upside available at higher turns.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-bar" style="background:var(--gold-accent);"></div>
+      <div class="kpi-label">Net margin (base)</div>
+      <div class="kpi-value" id="kpi-v8">40.1%</div>
+      <div class="kpi-bench"><span class="kpi-dot" style="background:var(--gold-accent);"></span>Industry benchmark 15–20%. Kaja's 40% reflects the Bali cost structure advantage and NUMA's operating leverage — not an optimistic assumption.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ 08 · WHY INVEST NOW ══ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">08</span>
+    <span class="section-title">Why Invest Now</span>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- SCARCITY BANNER -->
+  <div class="scarcity-banner">
+    <div class="scarcity-headline">Equity allocation is limited and tied to pre-opening valuation. Post-launch entry will not be available at current terms.</div>
+    <div class="scarcity-items">
+      <div class="scarcity-item">
+        <div class="scarcity-dot"></div>
+        <div class="scarcity-text"><strong>Pre-opening entry advantage.</strong> Infrastructure is deployed. Risk is absorbed. Entry now captures upside from day one of operations.</div>
+      </div>
+      <div class="scarcity-item">
+        <div class="scarcity-dot"></div>
+        <div class="scarcity-text"><strong>Valuation changes at launch.</strong> A trading business commands a revenue multiple — not a cost-of-build valuation. Current terms reflect asset cost, not operational value.</div>
+      </div>
+      <div class="scarcity-item">
+        <div class="scarcity-dot"></div>
+        <div class="scarcity-text"><strong>Maximum 100% equity available.</strong> Minimum ticket €462,105 for 50%. Allocation closes at opening.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-card-num">01</div>
+      <div class="why-card-title">The asset is built — not a promise</div>
+      <div class="why-card-body">Lease signed. Permits in place. Fit-out complete. Kitchen operational. Team contracted. You are not funding construction — you are entering a business ready to open. Deployment risk is zero.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-num">02</div>
+      <div class="why-card-title">Bali tourism is past recovery — it's growing</div>
+      <div class="why-card-body">5.3M international arrivals in 2024, above pre-COVID. Ubud's wellness and cultural positioning drives year-round, high-spend demand. This is not a recovery bet — it's entry into a structurally growing market.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-num">03</div>
+      <div class="why-card-title">NUMA eliminates first-operator risk</div>
+      <div class="why-card-body">Kaja benefits from NUMA's guest acquisition channels, existing supplier relationships, regulatory infrastructure, and operational team. Customer acquisition cost is near zero versus a standalone launch. Brand credibility is pre-built.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-num">04</div>
+      <div class="why-card-title">Risk-return superior to comparable F&B</div>
+      <div class="why-card-body">European casual dining: 12–18% net margins, 36–48 month paybacks. Kaja base case: 40% margin, ~9 month payback. Entry under €465K for 50% of a fully built, operator-backed asset. Denominated in EUR.</div>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <div class="cta-text">"A fully deployed hospitality asset, backed by a proven operator, in Bali's most resilient market — available at pre-launch terms for a limited window."</div>
+    <div class="cta-metrics">
+      <div class="cta-metric">
+        <div class="cta-metric-value">~9mo</div>
+        <div class="cta-metric-label">Payback · Base</div>
+      </div>
+      <div class="cta-metric">
+        <div class="cta-metric-value">40%</div>
+        <div class="cta-metric-label">Net Margin</div>
+      </div>
+      <div class="cta-metric">
+        <div class="cta-metric-value">50%</div>
+        <div class="cta-metric-label">Min. Equity</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <span>Kaja by NUMA &nbsp;·&nbsp; Ubud, Bali, Indonesia</span>
+  <span>Strictly Confidential &nbsp;·&nbsp; Not for Distribution &nbsp;·&nbsp; 2025</span>
+</div>
+
+</div><!-- /page -->
+
+<script>
+const TOTAL = 869710;
+
+const SCENARIOS = {
+  worst: {
+    name: 'Conservative',
+    cls: 's-worst', roi_cls: 'roi-value s-worst',
+    assumptions: 'Avg ticket €18 · 70% occupancy · ~113 covers/evening · Dinner only',
+    framing: 'Assumes softer months. Demonstrates structural resilience — fixed costs remain covered.',
+    revenue: 91000, varPct: 0.37, staff: 16000, rent: 9100, ops: 10000,
+    avgCheck: 18, covers: Math.round(162 * 0.70 * 30), tlColor: '#9B2618',
+  },
+  base: {
+    name: 'Base Case',
+    cls: 's-base', roi_cls: 'roi-value s-base',
+    assumptions: 'Avg ticket €22 · 90% occupancy · 162 covers/evening · Dinner only',
+    framing: 'Reflects stabilised performance at comfortable occupancy. Conservative vs prevailing Ubud market pricing.',
+    revenue: 126000, varPct: 0.32, staff: 16000, rent: 9100, ops: 10000,
+    avgCheck: 22, covers: Math.round(162 * 0.90 * 30), tlColor: '#7A5C10',
+  },
+  best: {
+    name: 'Optimistic',
+    cls: 's-best', roi_cls: 'roi-value s-best',
+    assumptions: 'Avg ticket €25 · Full capacity + lunch · 234 covers/day · Double service',
+    framing: 'Fully optimised operational scenario with lunch extension. Achievable in peak season with strong marketing.',
+    revenue: 175000, varPct: 0.30, staff: 16000, rent: 9100, ops: 10000,
+    avgCheck: 25, covers: Math.round(234 * 30), tlColor: '#1A6B3A',
+  }
+};
+
+let currentSc = 'base';
+let invAmt = 434855;
+
+function fmt(n) { return '€' + Math.round(n).toLocaleString('it-IT'); }
+
+function updateSlider() {
+  invAmt = parseInt(document.getElementById('eq-slider').value);
+  const pct = invAmt / TOTAL;
+  const pctD = (pct * 100).toFixed(1);
+
+  document.getElementById('eq-display').textContent = Math.round(invAmt).toLocaleString('it-IT');
+  document.getElementById('eq-pct-badge').textContent = Math.round(pct * 100) + '%';
+  document.getElementById('eq-equity-pct').textContent = pctD + '%';
+
+  const sc = SCENARIOS['base'];
+  const net = sc.revenue - Math.round(sc.revenue * sc.varPct) - sc.staff - sc.rent - sc.ops;
+  const mDiv = Math.max(0, net) * pct;
+  document.getElementById('eq-monthly').textContent = fmt(mDiv);
+  document.getElementById('eq-annual').textContent = fmt(mDiv * 12);
+  const pb = mDiv > 0 ? Math.round(invAmt / mDiv) : 0;
+  document.getElementById('eq-payback').textContent = pb > 0 ? '~' + pb + ' mesi' : '—';
+
+  updateScenario();
+}
+
+function setScenario(s) {
+  currentSc = s;
+  ['worst','base','best'].forEach(k => { document.getElementById('tab-' + k).className = 'sc-tab'; });
+  document.getElementById('tab-' + s).className = 'sc-tab ' + SCENARIOS[s].cls;
+  updateScenario();
+}
+
+function updateScenario() {
+  const sc = SCENARIOS[currentSc];
+  const pct = invAmt / TOTAL;
+  const variable = Math.round(sc.revenue * sc.varPct);
+  const fixed = sc.staff + sc.rent + sc.ops;
+  const net = sc.revenue - variable - fixed;
+  const margin = (net / sc.revenue * 100).toFixed(1);
+  const invShare = Math.max(0, net) * pct;
+  const months = invShare > 0 ? Math.round(invAmt / invShare) : 999;
+
+  document.getElementById('sc-panel').className = 'scenario-panel ' + sc.cls;
+  document.getElementById('sc-name').textContent = sc.name;
+  document.getElementById('sc-name').className = 'sc-name ' + sc.cls;
+  document.getElementById('sc-assumptions').textContent = sc.assumptions;
+  document.getElementById('sc-framing').textContent = sc.framing;
+  document.getElementById('sc-revenue').textContent = fmt(sc.revenue);
+  document.getElementById('sc-rev-sub').textContent = fmt(sc.revenue * 12) + ' / year';
+
+  document.getElementById('sc-inv-monthly').textContent = fmt(invShare);
+  document.getElementById('sc-inv-annual').textContent = fmt(invShare * 12);
+
+  document.getElementById('pl-revenue').textContent = fmt(sc.revenue);
+  document.getElementById('pl-variable').textContent = '−' + fmt(variable);
+  document.getElementById('pl-var-pct').textContent = Math.round(sc.varPct * 100) + '% of revenue';
+  document.getElementById('pl-net').textContent = fmt(net);
+  document.getElementById('pl-net').className = 'pl-eur ' + (net >= 0 ? 'pos' : 'neg');
+  document.getElementById('pl-margin-pct').textContent = 'Margin: ' + margin + '%';
+
+  const rev = sc.revenue;
+  document.getElementById('wfa-rev').textContent = fmt(rev);
+  document.getElementById('wfa-var').textContent = '−' + fmt(variable);
+  document.getElementById('wfa-net').textContent = fmt(net);
+  document.getElementById('wfa-net').style.color = net >= 0 ? '#1A6B3A' : '#9B2618';
+  document.getElementById('wf-rev').style.width = '100%';
+  document.getElementById('wf-var').style.width = (variable / rev * 100).toFixed(1) + '%';
+  document.getElementById('wf-staff').style.width = (sc.staff / rev * 100).toFixed(1) + '%';
+  document.getElementById('wf-ops').style.width = ((sc.rent + sc.ops) / rev * 100).toFixed(1) + '%';
+  document.getElementById('wf-net').style.width = Math.max(0, net / rev * 100).toFixed(1) + '%';
+  document.getElementById('wf-net').style.background = net >= 0 ? '#1A6B3A' : '#9B2618';
+
+  const roiEl = document.getElementById('sc-roi');
+  const roiText = net > 0 ? '~' + (months > 99 ? '>99' : months) + ' mesi' : '—';
+  roiEl.textContent = roiText;
+  roiEl.className = sc.roi_cls;
+  document.getElementById('sc-timeline').style.width = Math.min(95, Math.round(months / 36 * 100)) + '%';
+  document.getElementById('sc-timeline').style.background = sc.tlColor;
+  document.getElementById('sc-roi-mark').textContent = 'Payback: ' + roiText;
+
+  // KPIs
+  const ok1 = sc.avgCheck >= 18, ok2 = Math.round(sc.varPct*100) <= 40, ok3 = sc.staff <= 16000, ok4 = sc.covers >= 3000;
+  document.getElementById('kpi-v1').textContent = '€' + sc.avgCheck;
+  document.getElementById('kpi-v2').textContent = Math.round(sc.varPct*100) + '%';
+  document.getElementById('kpi-v3').textContent = fmt(sc.staff);
+  document.getElementById('kpi-v4').textContent = '~' + sc.covers.toLocaleString('it-IT');
+  document.getElementById('kpi-v6').textContent = fmt(Math.round(sc.revenue / 120));
+  document.getElementById('kpi-v8').textContent = margin + '%';
+
+  [ok1,ok2,ok3,ok4].forEach((ok,i)=>{
+    const c = ok ? '#1A6B3A' : '#9B2618';
+    document.getElementById('kpi-b'+(i+1)).style.background = c;
+    document.getElementById('kpi-d'+(i+1)).style.background = c;
+  });
+}
+
+document.getElementById('eq-slider').addEventListener('input', updateSlider);
+setScenario('base');
+updateSlider();
+</script>
+
+</body>
+</html>
